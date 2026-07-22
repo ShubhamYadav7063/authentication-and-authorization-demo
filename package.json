@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently --kill-others-on-fail \"pnpm --dir backend dev\" \"pnpm --dir frontend dev\"",
+    "dev": "concurrently --kill-others-on-fail \"pnpm --dir frontend dev\" \"sleep 2 && pnpm --dir backend dev\"",
     "build": "pnpm --dir frontend build",
     "start": "concurrently --kill-others-on-fail \"pnpm --dir backend start\" \"pnpm --dir frontend preview --host 0.0.0.0\"",
     "lint": "pnpm --dir frontend lint"
