@@ -6,10 +6,9 @@ const path = require('path');
 // Load environment variables
 dotenv.config();
 
-// Import routes and middleware
+// Import routes
 const authRoutes = require('./routes/auth');
 const apiRoutes = require('./routes/api');
-const { authenticateToken } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,7 +19,7 @@ app.use(express.json());
 
 // Routes
 app.use('/auth', authRoutes);
-app.use('/api', authenticateToken, apiRoutes);
+app.use('/api', apiRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {
