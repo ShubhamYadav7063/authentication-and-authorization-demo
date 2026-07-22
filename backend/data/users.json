@@ -19,5 +19,33 @@
     "email": "admin@demo.com",
     "password": "$2b$10$51Vunt4kIEqEUhnwkSrd6etIOiEKeGbfHL7xwjWnkbfU6b9rK5276",
     "role": "Employee"
+  },
+  {
+    "id": 4,
+    "name": "demo",
+    "email": "demo@example.com",
+    "password": "$2b$10$qCPtuWmxVD88uC9g4L0xFOE6Pg2VcdG1dsZ38S4Rbdv3gbYPt7HCS",
+    "role": "Employee"
+  },
+  {
+    "id": 5,
+    "name": "demo",
+    "email": "demo1@example.com",
+    "password": "$2b$10$JPbCt.Qi9DCam.37tlvk4eYkA07Yprkf2f2DHkxVrsd3hyWlyP9uq",
+    "role": "Manager"
+  },
+  {
+    "id": 6,
+    "name": "Test Manager",
+    "email": "testmgr@example.com",
+    "password": "$2b$10$MF82PTB1lonin11pfpiROugBByfRrvyk0Entf9ws.fjNQoVkfGzWe",
+    "role": "Manager"
+  },
+  {
+    "id": 7,
+    "name": "Test Admin",
+    "email": "testadmin@example.com",
+    "password": "$2b$10$uPcreIwDt9RbCy5TJg9Niu.HhZ9dFss3.j9FYyndygDavfYRZ/P2W",
+    "role": "Admin"
   }
 ]
