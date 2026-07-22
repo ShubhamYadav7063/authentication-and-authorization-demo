@@ -11,11 +11,13 @@ export const roleAccess: Record<Role, Role[]> = {
 
 // Which roles are allowed to reach a given dashboard level.
 export function rolesAllowedFor(level: Role): Role[] {
-  return (['Admin', 'Manager', 'Employee'] as Role[]).filter((role) => roleAccess[role].includes(level))
+  return (['Admin', 'Manager', 'Employee'] as Role[]).filter((role) => canAccess(role, level))
 }
 
-export function canAccess(role: Role, level: Role): boolean {
-  return roleAccess[role].includes(level)
+export function canAccess(role: Role | undefined | null, level: Role): boolean {
+  if (!role) return false
+  const allowed = roleAccess[role]
+  return allowed ? allowed.includes(level) : false
 }
 
 export function homeForRole(role: Role): string {
