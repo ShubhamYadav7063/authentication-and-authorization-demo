@@ -1,7 +1,7 @@
 /* oxlint-disable react/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { api } from '../lib/api'
-import type { Role, User } from '../lib/roles'
+import type { User } from '../lib/roles'
 
 type RegisterInput = Omit<User, 'id'> & { password: string }
 type AuthContextValue = {
