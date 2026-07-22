@@ -32,7 +32,7 @@ export default function EmployeePage() {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:5000/api/employee', {
+      const response = await fetch('/api/protected/employee', {
         headers: {
           Authorization: `Bearer ${token}`
         }

@@ -32,7 +32,7 @@ export default function ManagerPage() {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:5000/api/manager', {
+      const response = await fetch('/api/protected/manager', {
         headers: {
           Authorization: `Bearer ${token}`
         }

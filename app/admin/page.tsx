@@ -32,7 +32,7 @@ export default function AdminPage() {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:5000/api/admin', {
+      const response = await fetch('/api/protected/admin', {
         headers: {
           Authorization: `Bearer ${token}`
         }
