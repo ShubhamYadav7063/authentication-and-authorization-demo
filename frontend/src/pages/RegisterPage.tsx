@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from './LoginPage'
-import { useAuth, type Role } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
+import type { Role } from '../lib/roles'
 import { getApiError } from '../lib/api'
 
 export function RegisterPage() {

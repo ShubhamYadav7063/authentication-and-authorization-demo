@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, KeyRound, ShieldCheck } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { homeForRole, useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
+import { homeForRole } from '../lib/roles'
 import { getApiError } from '../lib/api'
 
 export function LoginPage() {

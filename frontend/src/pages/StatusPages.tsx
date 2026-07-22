@@ -1,6 +1,7 @@
 import { Ban, Home, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { homeForRole, useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
+import { homeForRole } from '../lib/roles'
 
 export function UnauthorizedPage() {
   const { user } = useAuth()

@@ -1,12 +1,13 @@
 import { BriefcaseBusiness, Building2, LayoutDashboard, LogOut, ShieldCheck, Users } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { canAccess, type Role } from '../lib/roles'
 
-const links = [
-  { to: '/employee', label: 'Employee', icon: BriefcaseBusiness, roles: ['Admin', 'Manager', 'Employee'] },
-  { to: '/manager', label: 'Manager', icon: Users, roles: ['Admin', 'Manager'] },
-  { to: '/admin', label: 'Admin', icon: ShieldCheck, roles: ['Admin'] },
-] as const
+const links: { to: string; label: string; icon: typeof BriefcaseBusiness; level: Role }[] = [
+  { to: '/employee', label: 'Employee', icon: BriefcaseBusiness, level: 'Employee' },
+  { to: '/manager', label: 'Manager', icon: Users, level: 'Manager' },
+  { to: '/admin', label: 'Admin', icon: ShieldCheck, level: 'Admin' },
+]
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth()
@@ -34,7 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="w-full md:w-56">
         <nav aria-label="Dashboard navigation" className="flex gap-2 overflow-x-auto md:flex-col">
           <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-widest text-muted md:block">Your access</p>
-          {links.filter((link) => user && (link.roles as readonly string[]).includes(user.role)).map(({ to, label, icon: Icon }) =>
+          {links.filter((link) => user && canAccess(user.role, link.level)).map(({ to, label, icon: Icon }) =>
             <NavLink key={to} to={to} className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}><Icon className="size-4" /> {label}</NavLink>
           )}
         </nav>

@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './components/ProtectedRoute'
-import { AuthProvider, homeForRole, useAuth } from './context/AuthContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
+import { homeForRole, rolesAllowedFor } from './lib/roles'
 import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
@@ -17,9 +18,9 @@ export default function App() {
     <Route path="/" element={<HomeRedirect />} />
     <Route path="/login" element={<LoginPage />} />
     <Route path="/register" element={<RegisterPage />} />
-    <Route element={<ProtectedRoute allowedRoles={['Employee', 'Manager', 'Admin']} />}><Route path="/employee" element={<DashboardPage level="Employee" />} /></Route>
-    <Route element={<ProtectedRoute allowedRoles={['Manager', 'Admin']} />}><Route path="/manager" element={<DashboardPage level="Manager" />} /></Route>
-    <Route element={<ProtectedRoute allowedRoles={['Admin']} />}><Route path="/admin" element={<DashboardPage level="Admin" />} /></Route>
+    <Route element={<ProtectedRoute allowedRoles={rolesAllowedFor('Employee')} />}><Route path="/employee" element={<DashboardPage level="Employee" />} /></Route>
+    <Route element={<ProtectedRoute allowedRoles={rolesAllowedFor('Manager')} />}><Route path="/manager" element={<DashboardPage level="Manager" />} /></Route>
+    <Route element={<ProtectedRoute allowedRoles={rolesAllowedFor('Admin')} />}><Route path="/admin" element={<DashboardPage level="Admin" />} /></Route>
     <Route path="/unauthorized" element={<UnauthorizedPage />} />
     <Route path="*" element={<NotFoundPage />} />
   </Routes></AuthProvider></BrowserRouter>

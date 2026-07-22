@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { LoaderCircle } from 'lucide-react'
-import { useAuth, type Role } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
+import type { Role } from '../lib/roles'
 
 export function ProtectedRoute({ allowedRoles }: { allowedRoles: Role[] }) {
   const { user, loading } = useAuth()

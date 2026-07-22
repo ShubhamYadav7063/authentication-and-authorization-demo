@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Database, LockKeyhole, RefreshCw } from 'lucide-react'
 import { AppShell, DashboardHeader } from '../components/AppShell'
-import { useAuth, type Role } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
+import type { Role } from '../lib/roles'
 import { api, getApiError } from '../lib/api'
 
 type DashboardData = { message: string; accessLevel: string; dataType: string; accessibleTo: Role[]; note?: string }

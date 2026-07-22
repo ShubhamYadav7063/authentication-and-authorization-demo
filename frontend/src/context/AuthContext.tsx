@@ -1,11 +1,7 @@
 /* oxlint-disable react/only-export-components */
-'use client'
-
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { api } from '../lib/api'
-
-export type Role = 'Admin' | 'Manager' | 'Employee'
-export type User = { id: number; name: string; email: string; role: Role }
+import type { Role, User } from '../lib/roles'
 
 type RegisterInput = Omit<User, 'id'> & { password: string }
 type AuthContextValue = {
@@ -60,8 +56,4 @@ export function useAuth() {
   const context = useContext(AuthContext)
   if (!context) throw new Error('useAuth must be used within AuthProvider')
   return context
-}
-
-export function homeForRole(role: Role) {
-  return role === 'Admin' ? '/admin' : role === 'Manager' ? '/manager' : '/employee'
 }
