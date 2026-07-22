@@ -89,5 +89,12 @@
     "email": "demo2@gmail.com",
     "password": "$2b$10$VPaoHeK8vH6RHnAOeBJBJ.SfnjoXQQgjNHdQpaQ7/uRdij0mex7de",
     "role": "Manager"
+  },
+  {
+    "id": 14,
+    "name": "demo",
+    "email": "demo3@gmail.com",
+    "password": "$2b$10$x8GqKWrIdqnv..g.wOBag.nHg.Prpy66ZOWZ2br8NU..YeYogLM7e",
+    "role": "Manager"
   }
 ]
