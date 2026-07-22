@@ -40,45 +40,17 @@ function saveUsers(users) {
 }
 
 /**
- * Initialize users.json with sample users if it doesn't exist
+ * Initialize users.json with empty array if it doesn't exist
  */
-async function initializeUsers() {
+function initializeUsers() {
   try {
     const users = loadUsers();
     
-    // If users already exist, don't reinitialize
-    if (users.length > 0) {
-      console.log('[v0] Users already initialized');
-      return;
+    // If users.json doesn't exist, create it with empty array
+    if (users.length === 0 && !fs.existsSync(usersFilePath)) {
+      saveUsers([]);
+      console.log('[v0] users.json initialized with empty array');
     }
-
-    // Create sample users with bcrypt hashed passwords
-    const sampleUsers = [
-      {
-        id: 1,
-        email: 'admin@example.com',
-        name: 'Admin User',
-        password: await bcrypt.hash('admin123', 10),
-        role: 'Admin'
-      },
-      {
-        id: 2,
-        email: 'manager@example.com',
-        name: 'Manager User',
-        password: await bcrypt.hash('manager123', 10),
-        role: 'Manager'
-      },
-      {
-        id: 3,
-        email: 'employee@example.com',
-        name: 'Employee User',
-        password: await bcrypt.hash('employee123', 10),
-        role: 'Employee'
-      }
-    ];
-
-    saveUsers(sampleUsers);
-    console.log('[v0] Sample users initialized');
   } catch (error) {
     console.error('[v0] Error initializing users:', error.message);
   }
@@ -109,11 +81,90 @@ function getUserWithoutPassword(user) {
   return userWithoutPassword;
 }
 
+/**
+ * Get next available user ID
+ */
+function getNextId() {
+  const users = loadUsers();
+  if (users.length === 0) return 1;
+  return Math.max(...users.map(u => u.id)) + 1;
+}
+
+/**
+ * Create a new user during registration
+ * @param {string} name - User name
+ * @param {string} email - User email
+ * @param {string} password - Plain text password (will be hashed)
+ * @param {string} role - User role (Admin, Manager, Employee)
+ */
+async function registerUser(name, email, password, role) {
+  // Validate input
+  if (!name || !email || !password || !role) {
+    throw new Error('All fields are required');
+  }
+
+  // Check if email already exists
+  if (findByEmail(email)) {
+    throw new Error('Email already registered');
+  }
+
+  // Validate email format
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    throw new Error('Invalid email format');
+  }
+
+  // Validate password strength (at least 6 characters)
+  if (password.length < 6) {
+    throw new Error('Password must be at least 6 characters long');
+  }
+
+  // Validate role
+  const validRoles = ['Admin', 'Manager', 'Employee'];
+  if (!validRoles.includes(role)) {
+    throw new Error('Invalid role. Must be Admin, Manager, or Employee');
+  }
+
+  // Hash password
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  // Create user object
+  const newUser = {
+    id: getNextId(),
+    name,
+    email,
+    password: hashedPassword,
+    role
+  };
+
+  // Add user to file
+  const users = loadUsers();
+  users.push(newUser);
+  saveUsers(users);
+
+  // Return user without password
+  return getUserWithoutPassword(newUser);
+}
+
+/**
+ * Verify password
+ * @param {string} plainPassword - Plain text password from login
+ * @param {string} hashedPassword - Hashed password from database
+ */
+async function verifyPassword(plainPassword, hashedPassword) {
+  return await bcrypt.compare(plainPassword, hashedPassword);
+}
+
+// Initialize users.json on module load
+initializeUsers();
+
 module.exports = {
   loadUsers,
   saveUsers,
   initializeUsers,
   findByEmail,
   findById,
-  getUserWithoutPassword
+  getUserWithoutPassword,
+  registerUser,
+  verifyPassword
 };

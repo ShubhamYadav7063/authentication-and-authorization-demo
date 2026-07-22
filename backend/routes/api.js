@@ -1,36 +1,70 @@
 const express = require('express');
-const authenticateToken = require('../middleware/auth');
+const { authenticateToken, authorize } = require('../middleware/auth');
 
 const router = express.Router();
 
-// PROTECTED ENDPOINT - demonstrates authorization
-// Only users with 'Admin' or 'Manager' role can access this
-router.get('/hello', authenticateToken, (req, res) => {
+/**
+ * GET /admin
+ * Admin Dashboard endpoint - only accessible by Admin users
+ */
+router.get('/admin', authenticateToken, authorize(['Admin']), (req, res) => {
   try {
-    const allowedRoles = ['Admin', 'Manager'];
-
-    // Check if user's role is in the allowed roles
-    if (!allowedRoles.includes(req.user.role)) {
-      return res.status(403).json({
-        error: 'Access denied',
-        message: `Only ${allowedRoles.join(' and ')} users can access this resource`,
-        userRole: req.user.role,
-      });
-    }
-
-    // Authorization passed - return protected data
     res.json({
-      message: 'Hello World',
+      message: 'Admin Dashboard',
       user: {
         id: req.user.id,
         name: req.user.name,
         role: req.user.role,
-        email: req.user.email,
+        email: req.user.email
       },
-      accessLevel: `${req.user.role} access granted`,
+      data: 'Admin only data'
     });
   } catch (error) {
-    console.error('Error:', error);
+    console.error('[v0] Error:', error.message);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+/**
+ * GET /manager
+ * Manager Dashboard endpoint - accessible by Admin and Manager users
+ */
+router.get('/manager', authenticateToken, authorize(['Admin', 'Manager']), (req, res) => {
+  try {
+    res.json({
+      message: 'Manager Dashboard',
+      user: {
+        id: req.user.id,
+        name: req.user.name,
+        role: req.user.role,
+        email: req.user.email
+      },
+      data: 'Manager and Admin data'
+    });
+  } catch (error) {
+    console.error('[v0] Error:', error.message);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+/**
+ * GET /employee
+ * Employee Dashboard endpoint - accessible by all roles (Admin, Manager, Employee)
+ */
+router.get('/employee', authenticateToken, authorize(['Admin', 'Manager', 'Employee']), (req, res) => {
+  try {
+    res.json({
+      message: 'Employee Dashboard',
+      user: {
+        id: req.user.id,
+        name: req.user.name,
+        role: req.user.role,
+        email: req.user.email
+      },
+      data: 'Employee, Manager, and Admin data'
+    });
+  } catch (error) {
+    console.error('[v0] Error:', error.message);
     res.status(500).json({ error: 'Server error' });
   }
 });
