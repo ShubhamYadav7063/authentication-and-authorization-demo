@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Building2, LayoutDashboard, LogOut, ShieldCheck, Users } from 'lucide-react'
+import { BriefcaseBusiness, Building2, LayoutDashboard, Lock, LogOut, ShieldCheck, Users } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { canAccess, type Role } from '../lib/roles'
@@ -34,10 +34,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row md:px-6 md:py-8">
       <aside className="w-full md:w-56">
         <nav aria-label="Dashboard navigation" className="flex gap-2 overflow-x-auto md:flex-col">
-          <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-widest text-muted md:block">Your access</p>
-          {links.filter((link) => user && canAccess(user.role, link.level)).map(({ to, label, icon: Icon }) =>
-            <NavLink key={to} to={to} className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}><Icon className="size-4" /> {label}</NavLink>
-          )}
+          <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-widest text-muted md:block">Dashboards</p>
+          {links.map(({ to, label, icon: Icon, level }) => {
+            const allowed = user ? canAccess(user.role, level) : false
+            return <NavLink
+              key={to}
+              to={to}
+              title={allowed ? label : `${label} — restricted access`}
+              className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''} ${allowed ? '' : 'nav-link-restricted'}`}
+            >
+              <Icon className="size-4" /> {label}
+              {!allowed && <Lock className="ml-auto size-3.5" aria-label="Restricted" />}
+            </NavLink>
+          })}
         </nav>
       </aside>
       <main className="min-w-0 flex-1">{children}</main>
