@@ -47,5 +47,12 @@
     "email": "testadmin@example.com",
     "password": "$2b$10$uPcreIwDt9RbCy5TJg9Niu.HhZ9dFss3.j9FYyndygDavfYRZ/P2W",
     "role": "Admin"
+  },
+  {
+    "id": 8,
+    "name": "demo",
+    "email": "demo@gmail.com",
+    "password": "$2b$10$l/SZgdD1YpI6fJNqGwqjjuAOOfDhXB0PTqD.dV.38xG0Z7BWDIx8i",
+    "role": "Employee"
   }
 ]
